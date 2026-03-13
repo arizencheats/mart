@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeMarket - E-Commerce Platform</title>
+  <meta name="description" content="A Flipkart-style single-vendor e-commerce store with Admin capabilities.">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <!-- App Header -->
+  <header class="header" id="main-header" style="display: none;">
+    <div class="logo">
+      <span style="font-style: italic; font-weight: 700;">LuxeMarket</span> 
+      <sub style="color: var(--warning-color); font-size: 0.6rem; font-style: normal;">Explore Plus</sub>
+    </div>
+    
+    <!-- Header Search (Visual Only) -->
+    <div class="search-bar" id="search-bar-container">
+      <input type="text" placeholder="Search for products, brands and more">
+      <button>🔍</button>
+    </div>
+
+    <nav class="nav-actions">
+      <!-- Logic handles these buttons based on role -->
+      <div id="dynamic-nav-actions"></div>
+      
+      <div class="cart-btn" id="cart-btn">
+        <span style="margin-right: 5px;">🛒</span> Cart <span id="cart-count" class="badge">0</span>
+      </div>
+      
+      <div class="user-role-badge" id="current-role-display" onclick="window.logout()">
+        Loading...
+      </div>
+    </nav>
+  </header>
+
+  <!-- Login Overlay (Real Auth) -->
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-card" style="max-width: 400px; padding: 2rem;">
+      <h2 style="color: var(--primary-color); margin-bottom: 0.5rem;">Welcome to LuxeMarket</h2>
+      <p id="auth-status-msg" style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">Please login or sign up to continue.</p>
+      
+      <!-- Login / Signup Form -->
+      <div class="form-group text-left" style="text-align: left;">
+        <label>Email Address</label>
+        <input type="email" id="auth-email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group text-left" style="text-align: left;">
+        <label>Password</label>
+        <input type="password" id="auth-password" placeholder="Enter your password" required>
+      </div>
+      
+      <button class="action-btn" style="width: 100%; margin-bottom: 0.5rem;" onclick="window.handleLogin()" id="btn-login">Login</button>
+      <button class="action-btn secondary" style="width: 100%; margin-bottom: 1rem;" onclick="window.handleSignUp()" id="btn-signup">Create Account</button>
+      
+      <div id="auth-error" style="color: var(--danger-color); font-size: 0.85rem; min-height: 20px;"></div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="global-loader" class="login-overlay" style="z-index: 3000; display: flex;">
+    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); text-align: center;">
+      <h3 style="color: var(--primary-color);">LuxeMarket</h3>
+      <p style="color: var(--text-muted); margin-top: 0.5rem;">Loading Store Data...</p>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main id="app-content">
+    <!-- Dynamic content rendered via JS -->
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>My Cart</h2>
+      <button class="close-cart" id="close-cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <!-- Cart items appended here -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: $<span id="cart-total-price">0.00</span></div>
+      <button class="action-btn" style="width: 100%;" id="checkout-btn" onclick="window.showPage('checkout')">PLACE ORDER</button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="footer" id="main-footer" style="display: none;">
+    <p>&copy; 2026 LuxeMarket. All rights reserved.</p>
+  </footer>
+
+  <!-- Must load app as a ES Module to import Firebase CDNs natively -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
